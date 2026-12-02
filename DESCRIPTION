@@ -1,0 +1,75 @@
+Package: icarecandidate
+Type: Package
+Title: Systematic Derivation and Screening of Composite Clinical
+        Indicators
+Version: 1.0.5
+Authors@R: person("Huaichao", "Luo", email = "luohc@uestc.edu.cn",
+    role = c("aut", "cre"))
+Description: A lightweight engine that generates composite clinical
+    indicators from a set of numeric measurements and screens them against
+    either a diagnostic or a prognostic outcome. Every unordered pair or
+    triple of input indicators is combined through a catalogue of
+    mathematical operators, including ratios, symmetric ratios, products,
+    sums, normalised compositions, harmonic and geometric means, logarithms,
+    and a group of second-order polynomial forms such as squares, square
+    products and squared composites. Each derived indicator carries a
+    provenance record naming its parent variables and the operator applied,
+    so a result that performs well can always be traced back and explained in
+    clinical terms; every operator is a closed form in one sample's own
+    measurements, so a chosen composite can be replanned, recomputed for a
+    new patient, and turned into a model formula term without reference to
+    the cohort it was screened on. Diagnostic candidates are ranked by the
+    area under the ROC curve with DeLong standard errors, coverage counts and
+    a paired test against the best parent measurement, with the direction each
+    score is read in stated explicitly rather than assumed -- the default
+    reads the better of the two directions, and the caller can fix it;
+    prognostic candidates
+    are ranked by univariate Cox regression, reporting hazard ratios,
+    concordance indices and multiplicity-adjusted p-values. Prognostic
+    discrimination can also be measured at a named horizon rather than
+    averaged over the follow-up, as a cumulative/dynamic time-dependent AUC
+    with inverse probability of censoring weights, and compared between two
+    scores by bootstrap. The bias that choosing a winner out of thousands of
+    candidates introduces is reported as the gap between the in-sample AUC and
+    a nested cross-validated one, with the direction of every fold estimated
+    on its training rows alone. Optimal cut points are selected by the Youden
+    index or the maximally selected log-rank statistic, both with a
+    permutation correction for the selection, and binarised indicators can be
+    summed into a combined score following the construction used in the
+    clinical literature. The conventional follow-up analyses that come
+    after a candidate has been chosen are provided as functions as well, so
+    that the numbers in a manuscript are computed rather than transcribed:
+    univariable and adjusted hazard ratios, hazard ratios across quantile
+    groups with a test for trend, restricted cubic spline dose-response
+    curves with likelihood ratio tests for overall, linear and non-linear
+    association, the added value of a marker over a base model with a
+    bootstrap interval for the gain in concordance, bootstrap
+    optimism-corrected concordance, tests and graphics for proportional
+    hazards, subgroup hazard ratios with interaction tests, a paired
+    bootstrap comparison of concordance across markers, a stratified-baseline
+    sensitivity analysis, and the bootstrap stability of a data-derived cut
+    point. Each of these can also be run in one call, which returns a single
+    object holding every result, the settings it was built with, and a record
+    of any component that could not be estimated. A set of conventional
+    reporting graphics — ROC
+    curves at a fixed time point or at a horizon, Kaplan-Meier plots with a
+    numbers-at-risk table or one panel per candidate, forest plots, group
+    comparisons, confusion matrices, calibration and decision curves — and a
+    baseline characteristics table are provided so that a screened indicator
+    can be written up without leaving the package. All graphics are built
+    with ggplot2.
+License: GPL-3
+Encoding: UTF-8
+LazyData: true
+Imports: ggplot2 (>= 3.4.0), grid, methods, stats, survival, utils
+Suggests: testthat (>= 3.0.0), knitr, rmarkdown, readxl, ggprism,
+        RColorBrewer
+VignetteBuilder: knitr
+Roxygen: list(markdown = TRUE)
+RoxygenNote: 7.3.3
+Config/testthat/edition: 3
+Depends: R (>= 3.5.0)
+NeedsCompilation: no
+Packaged: 2026-10-29 13:05:51 UTC; mac
+Author: Huaichao Luo [aut, cre]
+Maintainer: Huaichao Luo <luohc@uestc.edu.cn>
