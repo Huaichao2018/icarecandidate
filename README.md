@@ -2,7 +2,7 @@
 
 **Systematic derivation and screening of composite clinical indicators.**
 
-![icarecandidate logo](inst/extdata/1.png)
+<img src="inst/extdata/1.png" alt="icarecandidate logo" width="154" />
 
 ## The idea
 
