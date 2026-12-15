@@ -2,7 +2,7 @@
 
 **Systematic derivation and screening of composite clinical indicators.**
 
-<img src="inst/extdata/1.png" alt="icarecandidate logo" width="154" />
+![icarecandidate logo](inst/extdata/1.png)
 
 ## The idea
 
@@ -31,13 +31,13 @@ remotes::install_github("Huaichao2018/icarecandidate")
 
 ## Low-throughput use in the browser
 
-For a modest number of indicators, nothing needs to be installed: the
-[icarecandidate web app](https://huaichao2018.github.io/icarecandidate/) runs
-the derivation engine in the browser. Start from the built-in `iris` example or
-upload your own CSV/TSV, combine the numeric columns two or three at a time,
-inspect the formula and explanation behind each candidate, and download the
-derived indicators. It is the same closed-form operator catalogue as the
-package: `tools/build_web.R` embeds the `R/` sources into `docs/index.html`,
+For a modest number of indicators, nothing needs to be installed: the  
+[icarecandidate web app](https://huaichao2018.github.io/icarecandidate/) runs  
+the derivation engine in the browser. Start from the built-in `iris` example or  
+upload your own CSV/TSV, combine the numeric columns two or three at a time,  
+inspect the formula and explanation behind each candidate, and download the  
+derived indicators. It is the same closed-form operator catalogue as the  
+package: `tools/build_web.R` embeds the `R/` sources into `docs/index.html`,  
 which is what the site serves.
 
 ## Quick start
@@ -624,7 +624,7 @@ those parts of an analysis.
 
 ## Relationship to icare
 
-This package grew out of `icare`, reusing its `IcareStat` container idea while  
+This package grew out of `icare (`<https://github.com/YuLab-SMU/Icare>`)`, reusing its `IcareStat` container idea while  
 narrowing it: seven slots instead of twelve, one naming convention instead  
 of five, and a dependency list measured in single digits. The derivation  
 engine is new.
@@ -635,5 +635,4 @@ GPL-2
 
 ## Maintainer
 
-Maintainer: Huaichao Luo (luohc@uestc.edu.cn)
-
+Maintainer: Huaichao Luo (<luohc@uestc.edu.cn>)
