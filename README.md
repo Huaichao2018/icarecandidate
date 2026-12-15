@@ -2,7 +2,7 @@
 
 **Systematic derivation and screening of composite clinical indicators.**
 
-<img src="inst/extdata/1.png" alt="icarecandidate logo" width="180" />
+![icarecandidate logo](inst/extdata/1.png)
 
 ## The idea
 
@@ -201,50 +201,51 @@ plot_calibration(fitted_probability, y)
 plot_dca(fitted_probability, y)
 ```
 
+
 ## What it does
 
-| Step                 | Function                                   | Purpose                                                         |
-| -------------------- | ------------------------------------------ | --------------------------------------------------------------- |
-| Wrap                 | `create_stat()`                            | Raw matrix + metadata into a `IcareStat` object                 |
-| Plan                 | `derive_plan()`                            | Enumerate the search space without computing it                 |
-| Operators            | `derive_ops()`                             | The operator catalogue, by tier and by monotone family          |
-| Expand               | `derive_candidates()`                      | Every pair or triple through every operator                     |
-| Rebuild              | `apply_derived()`                          | Recompute chosen candidates for new samples from the ledger     |
-| Explain              | `derive_book()` / `explain_derived()`      | Provenance of each candidate                                    |
-| Screen (diagnosis)   | `rank_derived()`                           | Rank by univariate AUC, with BH adjustment                      |
-| Compare with parents | `compare_auc()` / `auc_ci()`               | Paired DeLong test and interval against a parent measurement    |
-| Screen (prognosis)   | `cox_derived()`                            | Rank by univariate Cox p-value, with HR and C-index             |
-| Compare              | `compare_auc()`                            | Paired DeLong test between two scores on the same samples       |
-| Compare (time)       | `compare_auc_time()`                       | Paired bootstrap difference between two time-dependent AUCs     |
-| Interval             | `auc_ci()`                                 | Confidence interval for one AUC, DeLong or bootstrap            |
-| Selection bias       | `validate_derived()`                       | Re-select inside cross-validation; nested AUC and the gap       |
-| Select               | `select_derived()`                         | Keep the worthwhile candidates                                  |
-| Cut point            | `cutoff_diagnosis()` / `cutoff_survival()` | Youden index / maximally selected log-rank                      |
-| Cut-point stability  | `cutoff_stability()` / `plot_cutoff_stability()` | Bootstrap distribution of a data-derived cut, and its plot |
-| Binarise             | `apply_cutoff()`                           | Turn a continuous candidate into a 0/1 flag                     |
-| Combine              | `combine_score()`                          | Sum binarised candidates into an ordered score                  |
-| Stratify             | `group_survival()`                         | Per-group counts, medians and log-rank test                     |
-| Report               | `cox_table()` / `report_candidates()`      | Univariable vs multivariable HR table                           |
-| Quartiles            | `cox_quartiles()`                          | HR per quantile group, with a test for trend                    |
-| Dose-response        | `cox_rcs()` / `plot_rcs()`                 | Restricted cubic spline, overall / linear / non-linear tests    |
-| Added value          | `cox_increment()`                          | LR test, gain in C and its bootstrap interval over a base model |
-| Optimism (model)     | `cox_optimism()`                           | Bootstrap optimism-corrected concordance                        |
-| PH assumption        | `ph_cox()` / `plot_ph()`                   | `cox.zph()` table and scaled Schoenfeld residuals               |
-| Subgroups            | `cox_subgroup()`                           | HR per stratum, interaction test, adjustment set recorded       |
-| Compare C            | `compare_c_index()`                        | Harrell's C per marker, paired bootstrap differences            |
-| Stratified baseline  | `cox_strata()`                             | Covariate versus `strata()` fit, side by side                   |
-| Whole profile        | `cox_profile()`                            | The nine analyses above in one call, one object                 |
-| Presets              | `derive_presets()` / `derive_preset()`     | Published composite indices                                     |
-| Table 1              | `table_one()`                              | Baseline characteristics, one column per group                  |
-| ROC                  | `plot_roc()`                               | ROC curves with AUC and confidence interval                     |
-| ROC at a horizon     | `plot_roc_time()` / `auc_time()`           | Time-dependent AUC for a survival outcome, IPCW-weighted        |
-| Survival             | `plot_km()`                                | Kaplan-Meier with numbers at risk and log-rank p                |
-| Survival, compared   | `plot_km_compare()`                        | One Kaplan-Meier panel per dichotomised candidate               |
-| Effect size          | `plot_forest()`                            | Hazard ratios with intervals, single or two-panel               |
-| Group contrast       | `plot_compare()`                           | Box or violin by group, with the rank test p                    |
-| Classification       | `plot_confusion()`                         | The 2 x 2 table behind a sensitivity and a specificity          |
-| Calibration          | `plot_calibration()`                       | Predicted against observed risk, binary or survival             |
-| Decision curve       | `plot_dca()`                               | Net benefit against threshold probability                       |
+| Step                 | Function                                         | Purpose                                                         |
+| -------------------- | ------------------------------------------------ | --------------------------------------------------------------- |
+| Wrap                 | `create_stat()`                                  | Raw matrix + metadata into a `IcareStat` object                 |
+| Plan                 | `derive_plan()`                                  | Enumerate the search space without computing it                 |
+| Operators            | `derive_ops()`                                   | The operator catalogue, by tier and by monotone family          |
+| Expand               | `derive_candidates()`                            | Every pair or triple through every operator                     |
+| Rebuild              | `apply_derived()`                                | Recompute chosen candidates for new samples from the ledger     |
+| Explain              | `derive_book()` / `explain_derived()`            | Provenance of each candidate                                    |
+| Screen (diagnosis)   | `rank_derived()`                                 | Rank by univariate AUC, with BH adjustment                      |
+| Compare with parents | `compare_auc()` / `auc_ci()`                     | Paired DeLong test and interval against a parent measurement    |
+| Screen (prognosis)   | `cox_derived()`                                  | Rank by univariate Cox p-value, with HR and C-index             |
+| Compare              | `compare_auc()`                                  | Paired DeLong test between two scores on the same samples       |
+| Compare (time)       | `compare_auc_time()`                             | Paired bootstrap difference between two time-dependent AUCs     |
+| Interval             | `auc_ci()`                                       | Confidence interval for one AUC, DeLong or bootstrap            |
+| Selection bias       | `validate_derived()`                             | Re-select inside cross-validation; nested AUC and the gap       |
+| Select               | `select_derived()`                               | Keep the worthwhile candidates                                  |
+| Cut point            | `cutoff_diagnosis()` / `cutoff_survival()`       | Youden index / maximally selected log-rank                      |
+| Cut-point stability  | `cutoff_stability()` / `plot_cutoff_stability()` | Bootstrap distribution of a data-derived cut, and its plot      |
+| Binarise             | `apply_cutoff()`                                 | Turn a continuous candidate into a 0/1 flag                     |
+| Combine              | `combine_score()`                                | Sum binarised candidates into an ordered score                  |
+| Stratify             | `group_survival()`                               | Per-group counts, medians and log-rank test                     |
+| Report               | `cox_table()` / `report_candidates()`            | Univariable vs multivariable HR table                           |
+| Quartiles            | `cox_quartiles()`                                | HR per quantile group, with a test for trend                    |
+| Dose-response        | `cox_rcs()` / `plot_rcs()`                       | Restricted cubic spline, overall / linear / non-linear tests    |
+| Added value          | `cox_increment()`                                | LR test, gain in C and its bootstrap interval over a base model |
+| Optimism (model)     | `cox_optimism()`                                 | Bootstrap optimism-corrected concordance                        |
+| PH assumption        | `ph_cox()` / `plot_ph()`                         | `cox.zph()` table and scaled Schoenfeld residuals               |
+| Subgroups            | `cox_subgroup()`                                 | HR per stratum, interaction test, adjustment set recorded       |
+| Compare C            | `compare_c_index()`                              | Harrell's C per marker, paired bootstrap differences            |
+| Stratified baseline  | `cox_strata()`                                   | Covariate versus `strata()` fit, side by side                   |
+| Whole profile        | `cox_profile()`                                  | The nine analyses above in one call, one object                 |
+| Presets              | `derive_presets()` / `derive_preset()`           | Published composite indices                                     |
+| Table 1              | `table_one()`                                    | Baseline characteristics, one column per group                  |
+| ROC                  | `plot_roc()`                                     | ROC curves with AUC and confidence interval                     |
+| ROC at a horizon     | `plot_roc_time()` / `auc_time()`                 | Time-dependent AUC for a survival outcome, IPCW-weighted        |
+| Survival             | `plot_km()`                                      | Kaplan-Meier with numbers at risk and log-rank p                |
+| Survival, compared   | `plot_km_compare()`                              | One Kaplan-Meier panel per dichotomised candidate               |
+| Effect size          | `plot_forest()`                                  | Hazard ratios with intervals, single or two-panel               |
+| Group contrast       | `plot_compare()`                                 | Box or violin by group, with the rank test p                    |
+| Classification       | `plot_confusion()`                               | The 2 x 2 table behind a sensitivity and a specificity          |
+| Calibration          | `plot_calibration()`                             | Predicted against observed risk, binary or survival             |
+| Decision curve       | `plot_dca()`                                     | Net benefit against threshold probability                       |
 
 ## Two outcomes, two screens
 
@@ -286,7 +287,6 @@ smaller group is too small to compare anything to, and
 built. All three look only at the data, never at the outcome, so a member of  
 the resulting candidate set cannot have been chosen for agreeing with `y`.
 
-
 **A paired test, not two intervals.** Comparing a composite with its own parent  
 by whether their confidence intervals overlap is the most common error in this  
 literature. Two scores computed on the same samples are strongly correlated, so  
@@ -307,7 +307,8 @@ the null the reported area is `E[max(A, 1 - A)]`, which is 0.543 on cohorts of
 120 and 0.530 for a time-dependent horizon, and it never falls below 0.5, so  
 "the AUC was 0.53" carries no evidence on its own. The interval keeps its  
 two-sided coverage of 0.5 — it can only ever exclude 0.5 from above, so reading  
-"the lower limit clears 0.5" as a one-sided test runs at 5%, not 2.5%.  
+"the lower limit clears 0.5" as a one-sided test runs at 5%, not 2.5%.
+
 
 ## Cut points carry a selection cost
 
@@ -453,6 +454,7 @@ column — they all rank samples identically. The collapsing happens at
 ranking time, not at construction, so the call you make and the call  
 screening makes are still both reproducible.
 
+
 ## Design notes
 
 **Names that do not collide.** `ggplot2` is attached by almost every R  
@@ -552,61 +554,62 @@ independent cohort.
 
 ## 1.0.5: what changed in the generated indicators
 
-These are corrections to the **generation** step found in an independent audit
-of 1.0.4. Any number produced by 1.0.4 with `arity = 3`, or with rescalings,
+These are corrections to the **generation** step found in an independent audit  
+of 1.0.4. Any number produced by 1.0.4 with `arity = 3`, or with rescalings,  
 should be regenerated.
 
-- **All distinct argument roles are now enumerated under every `ops` preset.**
-  Up to 1.0.4 only `ops = "all"` did this: `ops = "advanced"` / `"core"`
-  silently dropped `A x C / B` and `B x C / A`, so the winner depended on the
-  column order of the input. Candidate counts therefore increase: on the
-  real `utuc_plasma` six-marker triple screen, 241 derived columns under
-  1.0.4 become 549 (580 planned) under 1.0.5; `ops = "all"` gives 1025
-  (1080 planned) and `ops = "scale_free"` gives 327 (340 planned).
+- **All distinct argument roles are now enumerated under every `ops` preset.**  
+  Up to 1.0.4 only `ops = "all"` did this: `ops = "advanced"` / `"core"`  
+  silently dropped `A x C / B` and `B x C / A`, so the winner depended on the  
+  column order of the input. Candidate counts therefore increase: on the  
+  real `utuc_plasma` six-marker triple screen, 241 derived columns under  
+  1.0.4 become 549 (580 planned) under 1.0.5; `ops = "all"` gives 1025  
+  (1080 planned) and `ops = "scale_free"` gives 327 (340 planned).  
   `ops` now selects operators only.
-- **`ops = "scale_free"`** keeps only operators whose ordering is invariant
-  to each indicator's own unit conversion; `derive_ops()$scale_invariant`
-  flags them. Additive/geometric operators are still available, but a
-  composite such as `A + B` is dominated by whichever input uses the larger
-  units, so the *name* of the winner changes under a pure unit conversion.
-  `A ^ B` was the worst case and moved from the default screen to the
-  `"extra"` tier. If those geometries are required, standardise inputs inside
-  the training data (`recipes` / `caret`) and state that the composite is no
-  longer a cohort-free closed form. There is no fix inside the closed-form
+- **`ops = "scale_free"`** keeps only operators whose ordering is invariant  
+  to each indicator's own unit conversion; `derive_ops()$scale_invariant`  
+  flags them. Additive/geometric operators are still available, but a  
+  composite such as `A + B` is dominated by whichever input uses the larger  
+  units, so the *name* of the winner changes under a pure unit conversion.  
+  `A ^ B` was the worst case and moved from the default screen to the  
+  `"extra"` tier. If those geometries are required, standardise inputs inside  
+  the training data (`recipes` / `caret`) and state that the composite is no  
+  longer a cohort-free closed form. There is no fix inside the closed-form  
   design that gives both.
-- **`term` includes the transform, and non-syntactic column names are
-  backticked.** Previously `lm(y ~ term)` fitted a different variable from
+- **`term` includes the transform, and non-syntactic column names are  
+  backticked.** Previously `lm(y ~ term)` fitted a different variable from  
   the one the screen ranked whenever `transforms != "identity"`.
-- **A relative domain guard** (`guard = 1e8`, set `Inf` to disable) turns
-  huge but finite values from a near-zero divisor into `NA`. The absolute
-  limit travels in the ledger, so `apply_derived()` scores one new patient by
+- **A relative domain guard** (`guard = 1e8`, set `Inf` to disable) turns  
+  huge but finite values from a near-zero divisor into `NA`. The absolute  
+  limit travels in the ledger, so `apply_derived()` scores one new patient by  
   the same rule. `verbose` reports how many values were removed.
-- **`derive_preset()` refuses percentage-only columns** for count-based
-  ratios instead of quietly returning `NLR = pct / pct`; `NEU_pct` and
-  friends are recognised. The result carries `"mapping"` and `"pct_only"`
+- **`derive_preset()` refuses percentage-only columns** for count-based  
+  ratios instead of quietly returning `NLR = pct / pct`; `NEU_pct` and  
+  friends are recognised. The result carries `"mapping"` and `"pct_only"`  
   attributes.
-- **`select_derived()` keeps the ledger in column order**, and the published
+- **`select_derived()` keeps the ledger in column order**, and the published  
   test suite passes again.
+
 
 ## Still open: read these before quoting a number
 
-Some limitations are deliberate trade-offs of a closed-form catalogue and
-cannot be repaired without changing the design. Use the packages named for
+Some limitations are deliberate trade-offs of a closed-form catalogue and  
+cannot be repaired without changing the design. Use the packages named for  
 those parts of an analysis.
 
-| What | Why it matters | Use instead |
-| --- | --- | --- |
-| `rank_derived()` `ci_low` / `ci_high` | Single-candidate Wald intervals. On pure noise the winner excludes 0.5 in 96.3% of cohorts. Not a selection-corrected interval | `validate_derived()` (nested AUC), `perm_test_derived()` (global max-statistic p), `selectiveInference` / `stabs` |
-| `p.adjust` (BH) | Corrects each candidate's own test, not the choice of the winner | `rank_derived(..., method = "holm")`, `coin` max-T, `multtest` |
-| `orient = "auto"` in `auc_ci()` / `auc_time()` | Point estimate can never fall below 0.5 (null mean 0.543 / 0.530); intervals can only exclude 0.5 from above | `pROC::roc(direction = "<")`, `timeROC::timeROC(orient = "high")`, `riskRegression::Score()` |
-| `cutoff_*()` self-written maxstat, `n_perm = 100` | p-value resolution floor 0.0099; `p.perm` prices the threshold search, not the candidate search | `maxstat::maxstat()`, `cutpointr`, `survminer::surv_cutpoint()` |
-| Prognostic side | No `validate_derived()` equivalent; `cox_optimism()` prices one fitted model, not the search; optimism can be negative | `mlr3proba` / `tidymodels` nested resampling, `pec`, `hdnom`, `riskRegression::Score()` |
-| `cox_rcs()` / `cox_quartiles()` | Self-written spline basis and trend test, no PH/contrast ecosystem | `rms::rcs()` + `cph()` + `validate()`, `survival::cox.zph()` |
-| `combine_score()` | Equal-weight sum of binarised markers, cut points from the same cohort | `stats::glm()` / `rms::lrm()` with an external validation cohort |
-| `plot_dca()` / `plot_calibration()` | No confidence intervals, no calibration slope/intercept | `dcurves`, `rmda`, `rms::calibrate()` |
-| `table_one()` | Shapiro-Wilk automatically chooses the summary and test; no SMD | `tableone`, `gtsummary` |
-| `standardize = TRUE` HR | SD comes from this cohort; an external cohort must reuse the training SD | `recipes` / `caret::preProcess()` |
-| Low coverage | `min_coverage` is outcome-blind but a structurally missing parent can still be scored on a subpopulation | `derive_candidates(min_coverage = 0.9)`, check `coverage_case` / `coverage_control`, `rank_derived(min_group = 20)` |
+| What                                              | Why it matters                                                                                                                 | Use instead                                                                                                         |
+| ------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------- |
+| `rank_derived()` `ci_low` / `ci_high`             | Single-candidate Wald intervals. On pure noise the winner excludes 0.5 in 96.3% of cohorts. Not a selection-corrected interval | `validate_derived()` (nested AUC), `perm_test_derived()` (global max-statistic p), `selectiveInference` / `stabs`   |
+| `p.adjust` (BH)                                   | Corrects each candidate's own test, not the choice of the winner                                                               | `rank_derived(..., method = "holm")`, `coin` max-T, `multtest`                                                      |
+| `orient = "auto"` in `auc_ci()` / `auc_time()`    | Point estimate can never fall below 0.5 (null mean 0.543 / 0.530); intervals can only exclude 0.5 from above                   | `pROC::roc(direction = "<")`, `timeROC::timeROC(orient = "high")`, `riskRegression::Score()`                        |
+| `cutoff_*()` self-written maxstat, `n_perm = 100` | p-value resolution floor 0.0099; `p.perm` prices the threshold search, not the candidate search                                | `maxstat::maxstat()`, `cutpointr`, `survminer::surv_cutpoint()`                                                     |
+| Prognostic side                                   | No `validate_derived()` equivalent; `cox_optimism()` prices one fitted model, not the search; optimism can be negative         | `mlr3proba` / `tidymodels` nested resampling, `pec`, `hdnom`, `riskRegression::Score()`                             |
+| `cox_rcs()` / `cox_quartiles()`                   | Self-written spline basis and trend test, no PH/contrast ecosystem                                                             | `rms::rcs()` + `cph()` + `validate()`, `survival::cox.zph()`                                                        |
+| `combine_score()`                                 | Equal-weight sum of binarised markers, cut points from the same cohort                                                         | `stats::glm()` / `rms::lrm()` with an external validation cohort                                                    |
+| `plot_dca()` / `plot_calibration()`               | No confidence intervals, no calibration slope/intercept                                                                        | `dcurves`, `rmda`, `rms::calibrate()`                                                                               |
+| `table_one()`                                     | Shapiro-Wilk automatically chooses the summary and test; no SMD                                                                | `tableone`, `gtsummary`                                                                                             |
+| `standardize = TRUE` HR                           | SD comes from this cohort; an external cohort must reuse the training SD                                                       | `recipes` / `caret::preProcess()`                                                                                   |
+| Low coverage                                      | `min_coverage` is outcome-blind but a structurally missing parent can still be scored on a subpopulation                       | `derive_candidates(min_coverage = 0.9)`, check `coverage_case` / `coverage_control`, `rank_derived(min_group = 20)` |
 
 ## Relationship to icare
 
@@ -617,4 +620,5 @@ engine is new.
 
 ## License
 
-GPL-3
+GPL-2
+
