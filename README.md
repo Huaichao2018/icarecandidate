@@ -45,7 +45,7 @@ explain_derived(stat_obj, ranked$name[1])
 
 ## Supplementary scripts
 
-<p align="justify">Supplementary scripts are available at <a href="https://zenodo.org/records/25220505">https://zenodo.org/records/25220505</a>.</p>
+<p align="justify">Supplementary scripts are available at <a href="https://zenodo.org/records/25220505">Zenodo (record 25220505)</a>.</p>
 
 ### Reproducing the published indices
 
@@ -350,7 +350,7 @@ derive_ops(tier = "plus")              # just the second-order forms
 
 ## Growth is real, not capped
 
-<p align="justify">Supply as many indicators as you like — the package sets no ceiling. `max_features` defaults to `Inf` and only bites if you deliberately set it to a finite number. What does grow is the candidate pool, `choose(p, arity)  length(ops)  length(transforms)`, multiplied by the number of distinct argument-role assignments each operator declares.</p>
+<p align="justify">Supply as many indicators as you like — the package sets no ceiling. `max_features` defaults to `Inf` and only bites if you deliberately set it to a finite number. What does grow is the candidate pool, `choose(p, arity) * length(ops) * length(transforms)`, multiplied by the number of distinct argument-role assignments each operator declares.</p>
 
 <p align="justify">Measured on 200 samples with the `advanced` group:</p>
 
@@ -412,7 +412,7 @@ derive_ops(tier = "plus")              # just the second-order forms
 
 ## Relationship to icare
 
-<p align="justify">This package grew out of `icare (`<https://github.com/YuLab-SMU/Icare>`)`, reusing its `IcareStat` container idea while narrowing it: seven slots instead of twelve, one naming convention instead of five, and a dependency list measured in single digits. The derivation engine is new.</p>
+<p align="justify">This package grew out of `<a href="https://github.com/YuLab-SMU/Icare">icare</a>`, reusing its `IcareStat` container idea while narrowing it: seven slots instead of twelve, one naming convention instead of five, and a dependency list measured in single digits. The derivation engine is new.</p>
 
 ## License
 
@@ -420,4 +420,4 @@ derive_ops(tier = "plus")              # just the second-order forms
 
 ## Maintainer
 
-<p align="justify">Maintainer: Huaichao Luo (<luohc@uestc.edu.cn>)</p>
+<p align="justify">Maintainer: Huaichao Luo (<a href="mailto:luohc@uestc.edu.cn">luohc@uestc.edu.cn</a>)</p>
