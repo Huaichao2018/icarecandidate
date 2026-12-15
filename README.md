@@ -1,6 +1,6 @@
 # icarecandidate
 
-<p align="justify">**Systematic derivation and screening of composite clinical indicators.**</p>
+<p align="justify">Systematic derivation and screening of composite clinical indicators.</p>
 
 <p align="center">
   <img src="inst/extdata/1.png" alt="icarecandidate logo" width="112">
@@ -8,7 +8,7 @@
 
 ## The idea
 
-<p align="justify">Clinical data sets usually contain a modest number of routine measurements — blood counts, chemistry panels, anthropometrics — that get analysed one at a time. But some of the most useful prognostic markers in the literature are *combinations* of those measurements.</p>
+<p align="justify">Clinical data sets usually contain a modest number of routine measurements — blood counts, chemistry panels, anthropometrics — that get analysed one at a time. But some of the most useful prognostic markers in the literature are combinations of those measurements.</p>
 
 <p align="justify">The neutrophil-to-lymphocyte ratio (NLR) is the canonical example. Neither count is especially informative on its own; the ratio is. It often outperforms either parent, and it stays legible: a clinician can look at it and reason about "too many neutrophils relative to lymphocytes".</p>
 
@@ -23,7 +23,7 @@ remotes::install_github("Huaichao2018/icarecandidate")
 
 ## Low-throughput use in the browser
 
-<p align="justify">For a modest number of indicators, nothing needs to be installed: the [icarecandidate web app](https://huaichao2018.github.io/icarecandidate/) runs the derivation engine in the browser. Start from the built-in `iris` example or upload your own CSV/TSV, combine the numeric columns two or three at a time, inspect the formula and explanation behind each candidate, and download the derived indicators. It is the same closed-form operator catalogue as the package: `tools/build_web.R` embeds the `R/` sources into `docs/index.html`, which is what the site serves.</p>
+<p align="justify">For a modest number of indicators, nothing needs to be installed: the <a href="https://huaichao2018.github.io/icarecandidate/">icarecandidate web app</a> runs the derivation engine in the browser. Start from the built-in `iris` example or upload your own CSV/TSV, combine the numeric columns two or three at a time, inspect the formula and explanation behind each candidate, and download the derived indicators. It is the same closed-form operator catalogue as the package: `tools/build_web.R` embeds the `R/` sources into `docs/index.html`, which is what the site serves.</p>
 
 ## Quick start
 
@@ -43,6 +43,10 @@ ranked <- rank_derived(stat_obj, y = stat_obj@info.data$group)
 explain_derived(stat_obj, ranked$name[1])
 ```
 
+## Supplementary scripts
+
+<p align="justify">Supplementary scripts are available at <a href="https://zenodo.org/records/25220505">https://zenodo.org/records/25220505</a>.</p>
+
 ### Reproducing the published indices
 
 ```r
@@ -52,7 +56,7 @@ derive_preset(blood_counts)
 
 ### A real dataset to try it on
 
-<p align="justify">The package ships `utuc_plasma`: 591 plasma samples from a proteogenomic study of upper tract urothelial carcinoma (PMID 37633276) — 239 healthy controls and 352 patients, with 52 routine laboratory measurements and follow-up for the patients. The panel is **not** uniformly observed, and the vignette makes that the point: the 23 blood counts are complete for every sample, while the biochemistry half is close to absent from the healthy arm — fifteen assays were never run on a control, four were run on two controls out of 239, and the six best-covered ones still lack a value in 172 of 239 — so a composite built from total serum protein is defined on 354 samples of which 352 are patients. The vignette runs the full workflow on the frame it builds from the published supplementary table — which also ships in `inst/extdata`, so the derivation can be checked against `data-raw/make-utuc-plasma.R` — and asks the only question that matters for this kind of engine: does the best combination actually beat the best single measurement?</p>
+<p align="justify">The package ships `utuc_plasma`: 591 plasma samples from a proteogenomic study of upper tract urothelial carcinoma (PMID 37633276) — 239 healthy controls and 352 patients, with 52 routine laboratory measurements and follow-up for the patients. The panel is not uniformly observed, and the vignette makes that the point: the 23 blood counts are complete for every sample, while the biochemistry half is close to absent from the healthy arm — fifteen assays were never run on a control, four were run on two controls out of 239, and the six best-covered ones still lack a value in 172 of 239 — so a composite built from total serum protein is defined on 354 samples of which 352 are patients. The vignette runs the full workflow on the frame it builds from the published supplementary table — which also ships in `inst/extdata`, so the derivation can be checked against `data-raw/make-utuc-plasma.R` — and asks the only question that matters for this kind of engine: does the best combination actually beat the best single measurement?</p>
 
 ```r
 data(utuc_plasma)
@@ -79,7 +83,7 @@ prog <- cox_derived(stat_obj, time = fu$time, status = fu$status)
 head(prog[, c("name", "expr", "hr", "hr_low", "hr_high", "p.adjust", "c_index")])
 ```
 
-<p align="justify">Hazard ratios are reported **per one standard deviation**, because raw derived indicators sit on wildly different scales and a per-unit HR is not comparable across candidates.</p>
+<p align="justify">Hazard ratios are reported per one standard deviation, because raw derived indicators sit on wildly different scales and a per-unit HR is not comparable across candidates.</p>
 
 ### From a candidate to a paper table
 
@@ -243,11 +247,11 @@ compare_auc(derived[[r$name[1]]], parent, y, labels = c("composite", "parent"))
 auc_ci(derived[[r$name[1]]], y)
 ```
 
-<p align="justify">**Coverage.** A candidate is scored on the rows where it is defined, so a composite built from a measurement that is missing in one arm is scored on the other arm — on a subset that is not the cohort. `n_case`, `n_control` and `coverage` make that visible, `min_group` refuses to score a candidate whose smaller group is too small to compare anything to, and `derive_candidates(min_coverage = 0.9)` removes such candidates before they are built. All three look only at the data, never at the outcome, so a member of the resulting candidate set cannot have been chosen for agreeing with `y`.</p>
+<p align="justify">Coverage. A candidate is scored on the rows where it is defined, so a composite built from a measurement that is missing in one arm is scored on the other arm — on a subset that is not the cohort. `n_case`, `n_control` and `coverage` make that visible, `min_group` refuses to score a candidate whose smaller group is too small to compare anything to, and `derive_candidates(min_coverage = 0.9)` removes such candidates before they are built. All three look only at the data, never at the outcome, so a member of the resulting candidate set cannot have been chosen for agreeing with `y`.</p>
 
-<p align="justify">**A paired test, not two intervals.** Comparing a composite with its own parent by whether their confidence intervals overlap is the most common error in this literature. Two scores computed on the same samples are strongly correlated, so the variance of their *difference* is far smaller than the sum of their variances, and `compare_auc()` uses that paired DeLong covariance. It orients each score so that both discriminate in their better direction, and reports `n_used` for the rows where both are defined, because comparing a composite defined on 354 samples with a measurement defined on 591 is not a comparison of two scores.</p>
+<p align="justify">A paired test, not two intervals. Comparing a composite with its own parent by whether their confidence intervals overlap is the most common error in this literature. Two scores computed on the same samples are strongly correlated, so the variance of their difference is far smaller than the sum of their variances, and `compare_auc()` uses that paired DeLong covariance. It orients each score so that both discriminate in their better direction, and reports `n_used` for the rows where both are defined, because comparing a composite defined on 354 samples with a measurement defined on 591 is not a comparison of two scores.</p>
 
-<p align="justify">**Which direction, and what it costs.** `auc_ci()`, `compare_auc()`, `auc_time()` and `compare_auc_time()` all take `orient = c("auto", "high", "low")`. `"auto"` — the default — reports `max(A, 1 - A)` and marks the flip in `reversed`; `"high"` and `"low"` fix the reading and let the area fall below 0.5, which is the right answer for a protective marker whose direction is the question. `"auto"` is not free: under the null the reported area is `E[max(A, 1 - A)]`, which is 0.543 on cohorts of 120 and 0.530 for a time-dependent horizon, and it never falls below 0.5, so "the AUC was 0.53" carries no evidence on its own. The interval keeps its two-sided coverage of 0.5 — it can only ever exclude 0.5 from above, so reading "the lower limit clears 0.5" as a one-sided test runs at 5%, not 2.5%.</p>
+<p align="justify">Which direction, and what it costs. `auc_ci()`, `compare_auc()`, `auc_time()` and `compare_auc_time()` all take `orient = c("auto", "high", "low")`. `"auto"` — the default — reports `max(A, 1 - A)` and marks the flip in `reversed`; `"high"` and `"low"` fix the reading and let the area fall below 0.5, which is the right answer for a protective marker whose direction is the question. `"auto"` is not free: under the null the reported area is `E[max(A, 1 - A)]`, which is 0.543 on cohorts of 120 and 0.530 for a time-dependent horizon, and it never falls below 0.5, so "the AUC was 0.53" carries no evidence on its own. The interval keeps its two-sided coverage of 0.5 — it can only ever exclude 0.5 from above, so reading "the lower limit clears 0.5" as a one-sided test runs at 5%, not 2.5%.</p>
 
 
 ## Cut points carry a selection cost
@@ -256,7 +260,7 @@ auc_ci(derived[[r$name[1]]], y)
 
 <p align="justify">`cutoff` is always on the original scale of the indicator and `direction` records which side is high risk, so `apply_cutoff()` can act on it directly.</p>
 
-<p align="justify">Both functions search **every** midpoint of the observed values by default (`n_cut = Inf`). A coarser grid is a speed knob, not a neutral one: it moves the selected cut and the p-value together. On the example cohort the old 40-point grid gave 2.899 where the exhaustive search gives 2.554, and `maxstat` agrees with 2.545 — the peak sat between grid points. Refining the observed search while the permutation null keeps searching a coarse grid would make `p.perm` too small, which is why the grid is never thinned behind your back. The exhaustive search is cheap for the statistic and expensive only for the permutation: on 352 patients, 999 permutations take about 38 s against 14 s at a 100-point grid.</p>
+<p align="justify">Both functions search every midpoint of the observed values by default (`n_cut = Inf`). A coarser grid is a speed knob, not a neutral one: it moves the selected cut and the p-value together. On the example cohort the old 40-point grid gave 2.899 where the exhaustive search gives 2.554, and `maxstat` agrees with 2.545 — the peak sat between grid points. Refining the observed search while the permutation null keeps searching a coarse grid would make `p.perm` too small, which is why the grid is never thinned behind your back. The exhaustive search is cheap for the statistic and expensive only for the permutation: on 352 patients, 999 permutations take about 38 s against 14 s at a 100-point grid.</p>
 
 ## Operators
 
@@ -282,7 +286,7 @@ derive_candidates(x, arity = 3L, ops = "all")       # everything, all role assig
 
 ### Every operator is a closed form
 
-<p align="justify">A derived indicator is a function of the indicators in **that one sample** and of nothing else. No operator estimates a centre, a spread or a regression coefficient from the cohort, so a composite can be recomputed for a single new patient from that patient's own values, and a rule of the form "MPV / PDW above 2" stays the same rule in every cohort. The test suite asserts it: deriving on the first *n* rows returns exactly the values the full derivation returns for those rows.</p>
+<p align="justify">A derived indicator is a function of the indicators in that one sample and of nothing else. No operator estimates a centre, a spread or a regression coefficient from the cohort, so a composite can be recomputed for a single new patient from that patient's own values, and a rule of the form "MPV / PDW above 2" stays the same rule in every cohort. The test suite asserts it: deriving on the first n rows returns exactly the values the full derivation returns for those rows.</p>
 
 <p align="justify">Forms that fail that test — an indicator's distance from the cohort median, a product of two indicators each centred on the cohort mean, the part of an interaction that survives its main effects — are not in the catalogue at all, however attractive they look on paper. Their value for a given patient would change depending on who else was in the study.</p>
 
@@ -299,13 +303,13 @@ derive_candidates(x, arity = 3L, ops = "all")       # everything, all role assig
 | `square_over_pair`    | `A^2 / (B + C)`                   | one weighed twice against their combined burden               |
 | `square_product_over` | `A^2 x B / C`                     | the SII shape with one of its two factors squared             |
 | `product_diff`        | `A x (B - C)`                     | a contrast amplified or cancelled by a third value            |
-| `quadratic_burden`    | `(A^2 + B^2 + C^2) / (A + B + C)` | how *concentrated* the burden is, not only how large          |
+| `quadratic_burden`    | `(A^2 + B^2 + C^2) / (A + B + C)` | how concentrated the burden is, not only how large          |
 
 <p align="justify">They are kept out of the default screen because they widen the candidate count, not because they need anything beyond the sample's own values. On the `utuc_plasma` example they add nothing at arity 2 — `MPV / PDW` stays the best pair at AUC 0.916 against 0.903 for `MPV^2 / PDW` — but they do win at arity 3, where `MPV^2 / (HCT x PDW)` reaches 0.936 against 0.926 for the best first-order triple.</p>
 
 ### Argument roles
 
-<p align="justify">A combination is an unordered set of indicators, but most operators are not symmetric in their arguments: `A x B / C` and `A x C / B` are different composites built from the same three indicators. The `"basic"` and `"advanced"` groups use one canonical assignment each, so their output is unchanged; `ops = "all"` enumerates every **mathematically distinct** role assignment and nothing more — three per triple for `A x B / C` (which indicator is the divisor), six for `A x B / (B + C)`, one for the symmetric forms such as `A + B + C`.</p>
+<p align="justify">A combination is an unordered set of indicators, but most operators are not symmetric in their arguments: `A x B / C` and `A x C / B` are different composites built from the same three indicators. The `"basic"` and `"advanced"` groups use one canonical assignment each, so their output is unchanged; `ops = "all"` enumerates every mathematically distinct role assignment and nothing more — three per triple for `A x B / C` (which indicator is the divisor), six for `A x B / (B + C)`, one for the symmetric forms such as `A + B + C`.</p>
 
 <p align="justify">Every `"plus"` operator enumerates its role assignments for the same reason, even under a narrower preset: `A^2 / B` and `B^2 / A` are different composites, and so are the three ways of choosing which indicator carries the square in a triple. There is no canonical assignment for them to fall back on.</p>
 
@@ -336,17 +340,17 @@ derive_ops(tier = "plus")              # just the second-order forms
 
 ## Design notes
 
-<p align="justify">**Names that do not collide.** `ggplot2` is attached by almost every R session, so an exported name that ggplot2 already owns is a real defect: the two packages mask each other, and a bare call can reach the wrong function. Two names were renamed in 0.2.0 for that reason — `derive()` is now `derive_candidates()` (it collided with `ggplot2::derive()`, an internal sentinel added in ggplot2 4.0.0), and the S4 class `Stat` is now `IcareStat` (it collided with `ggplot2::Stat`, the ggproto class behind every `stat_*()` layer). There is deliberately no back-compatibility shim: a `derive()` call now reaches ggplot2 and fails loudly, which is a better outcome than quietly doing the wrong thing.</p>
+<p align="justify">Names that do not collide. `ggplot2` is attached by almost every R session, so an exported name that ggplot2 already owns is a real defect: the two packages mask each other, and a bare call can reach the wrong function. Two names were renamed in 0.2.0 for that reason — `derive()` is now `derive_candidates()` (it collided with `ggplot2::derive()`, an internal sentinel added in ggplot2 4.0.0), and the S4 class `Stat` is now `IcareStat` (it collided with `ggplot2::Stat`, the ggproto class behind every `stat_*()` layer). There is deliberately no back-compatibility shim: a `derive()` call now reaches ggplot2 and fails loudly, which is a better outcome than quietly doing the wrong thing.</p>
 
-<p align="justify">**A small core, a small reporting layer.** The derivation and screening engine imports `methods`, `stats`, `utils` and `survival`, and nothing else — combinatorial expansion is memory-hungry enough without a dependency tree fighting it for resources, and the engine should never be the reason an analysis cannot be reproduced. The one place that reaches outside base R is the reporting layer: `table_one()` and the `plot_*()` functions use `ggplot2` and `grid`, because reimplementing publication-quality graphics would be a worse trade than taking the dependency. Nothing in the engine depends on them, so an analysis that never draws a figure never loads them.</p>
+<p align="justify">A small core, a small reporting layer. The derivation and screening engine imports `methods`, `stats`, `utils` and `survival`, and nothing else — combinatorial expansion is memory-hungry enough without a dependency tree fighting it for resources, and the engine should never be the reason an analysis cannot be reproduced. The one place that reaches outside base R is the reporting layer: `table_one()` and the `plot_*()` functions use `ggplot2` and `grid`, because reimplementing publication-quality graphics would be a worse trade than taking the dependency. Nothing in the engine depends on them, so an analysis that never draws a figure never loads them.</p>
 
-<p align="justify">**Undefined values are `NA`.** Each operator carries its own domain guard. Dividing by zero, or taking the logarithm of a non-positive number, yields `NA` at the point of creation rather than an `Inf` or `NaN` that would silently distort a downstream model.</p>
+<p align="justify">Undefined values are `NA`. Each operator carries its own domain guard. Dividing by zero, or taking the logarithm of a non-positive number, yields `NA` at the point of creation rather than an `Inf` or `NaN` that would silently distort a downstream model.</p>
 
-<p align="justify">**No implicit file writes.** CRAN policy forbids a package from writing to the user's working directory or home directory without explicit instruction. Every function that can persist output requires the caller to supply a path; otherwise results stay in the returned object.</p>
+<p align="justify">No implicit file writes. CRAN policy forbids a package from writing to the user's working directory or home directory without explicit instruction. Every function that can persist output requires the caller to supply a path; otherwise results stay in the returned object.</p>
 
 ## Growth is real, not capped
 
-<p align="justify">Supply as many indicators as you like — the package sets no ceiling. `max_features` defaults to `Inf` and only bites if you deliberately set it to a finite number. What does grow is the candidate pool, `choose(p, arity) * length(ops) * length(transforms)`, multiplied by the number of distinct argument-role assignments each operator declares.</p>
+<p align="justify">Supply as many indicators as you like — the package sets no ceiling. `max_features` defaults to `Inf` and only bites if you deliberately set it to a finite number. What does grow is the candidate pool, `choose(p, arity)  length(ops)  length(transforms)`, multiplied by the number of distinct argument-role assignments each operator declares.</p>
 
 <p align="justify">Measured on 200 samples with the `advanced` group:</p>
 
@@ -358,7 +362,7 @@ derive_ops(tier = "plus")              # just the second-order forms
 
 <p align="justify">Pairs scale quadratically and stay comfortable well past 100 indicators. Triples grow cubically — `choose(100, 3)` alone is 161,700 combinations — so they are the practical bottleneck, and that is arithmetic rather than policy. `derive_candidates()` reports the projection above 100,000 columns and carries on; nothing is refused unless `max_features` says so.</p>
 
-<p align="justify">`transforms` rescales every derived indicator with a closed-form monotone function. Since 1.0.5 the honest names are `"identity"`, `"signed_log"`, `"signed_sqrt"` (defined on the whole real line) and `"plain_log"`, `"plain_sqrt"` (genuine `log()` / `sqrt()`, `NA` off their domain). The old `"log"` / `"sqrt"` are deprecated aliases for the **signed** transforms; they were never `log(v)` / `sqrt(v)`. A rescaling is monotone in the underlying operator, so it shares that operator's AUC; use it when the derived indicators feed a model that is sensitive to scale, not when they feed a rank-based screen. Each rescaling is a function of the one value it is applied to, so `apply_derived()` recomputes it for a new patient from that patient's own measurements. `derive_plan()$term` includes the rescaling, so a formula and the screened column are the same variable. Rescalings that need the cohort -- a rank or a z-score -- are not offered, for the same reason.</p>
+<p align="justify">`transforms` rescales every derived indicator with a closed-form monotone function. Since 1.0.5 the honest names are `"identity"`, `"signed_log"`, `"signed_sqrt"` (defined on the whole real line) and `"plain_log"`, `"plain_sqrt"` (genuine `log()` / `sqrt()`, `NA` off their domain). The old `"log"` / `"sqrt"` are deprecated aliases for the signed transforms; they were never `log(v)` / `sqrt(v)`. A rescaling is monotone in the underlying operator, so it shares that operator's AUC; use it when the derived indicators feed a model that is sensitive to scale, not when they feed a rank-based screen. Each rescaling is a function of the one value it is applied to, so `apply_derived()` recomputes it for a new patient from that patient's own measurements. `derive_plan()$term` includes the rescaling, so a formula and the screened column are the same variable. Rescalings that need the cohort -- a rank or a z-score -- are not offered, for the same reason.</p>
 
 ## Scope and limits
 
@@ -372,19 +376,19 @@ derive_ops(tier = "plus")              # just the second-order forms
 
 ## 1.0.5: what changed in the generated indicators
 
-<p align="justify">These are corrections to the **generation** step found in an independent audit of 1.0.4. Any number produced by 1.0.4 with `arity = 3`, or with rescalings, should be regenerated.</p>
+<p align="justify">These are corrections to the generation step found in an independent audit of 1.0.4. Any number produced by 1.0.4 with `arity = 3`, or with rescalings, should be regenerated.</p>
 
-- **All distinct argument roles are now enumerated under every `ops` preset.**  
+- All distinct argument roles are now enumerated under every `ops` preset.  
 <p align="justify">Up to 1.0.4 only `ops = "all"` did this: `ops = "advanced"` / `"core"` silently dropped `A x C / B` and `B x C / A`, so the winner depended on the column order of the input. Candidate counts therefore increase: on the real `utuc_plasma` six-marker triple screen, 241 derived columns under 1.0.4 become 549 (580 planned) under 1.0.5; `ops = "all"` gives 1025 (1080 planned) and `ops = "scale_free"` gives 327 (340 planned). `ops` now selects operators only.</p>
-- **`ops = "scale_free"`** keeps only operators whose ordering is invariant  
-<p align="justify">to each indicator's own unit conversion; `derive_ops()$scale_invariant` flags them. Additive/geometric operators are still available, but a composite such as `A + B` is dominated by whichever input uses the larger units, so the *name* of the winner changes under a pure unit conversion. `A ^ B` was the worst case and moved from the default screen to the `"extra"` tier. If those geometries are required, standardise inputs inside the training data (`recipes` / `caret`) and state that the composite is no longer a cohort-free closed form. There is no fix inside the closed-form design that gives both.</p>
-- **`term` includes the transform, and non-syntactic column names are  
-<p align="justify">backticked.** Previously `lm(y ~ term)` fitted a different variable from the one the screen ranked whenever `transforms != "identity"`.</p>
-- **A relative domain guard** (`guard = 1e8`, set `Inf` to disable) turns  
+- `ops = "scale_free"` keeps only operators whose ordering is invariant  
+<p align="justify">to each indicator's own unit conversion; `derive_ops()$scale_invariant` flags them. Additive/geometric operators are still available, but a composite such as `A + B` is dominated by whichever input uses the larger units, so the name of the winner changes under a pure unit conversion. `A ^ B` was the worst case and moved from the default screen to the `"extra"` tier. If those geometries are required, standardise inputs inside the training data (`recipes` / `caret`) and state that the composite is no longer a cohort-free closed form. There is no fix inside the closed-form design that gives both.</p>
+- `term` includes the transform, and non-syntactic column names are  
+<p align="justify">backticked. Previously `lm(y ~ term)` fitted a different variable from the one the screen ranked whenever `transforms != "identity"`.</p>
+- A relative domain guard (`guard = 1e8`, set `Inf` to disable) turns  
 <p align="justify">huge but finite values from a near-zero divisor into `NA`. The absolute limit travels in the ledger, so `apply_derived()` scores one new patient by the same rule. `verbose` reports how many values were removed.</p>
-- **`derive_preset()` refuses percentage-only columns** for count-based  
+- `derive_preset()` refuses percentage-only columns for count-based  
 <p align="justify">ratios instead of quietly returning `NLR = pct / pct`; `NEU_pct` and friends are recognised. The result carries `"mapping"` and `"pct_only"` attributes.</p>
-- **`select_derived()` keeps the ledger in column order**, and the published  
+- `select_derived()` keeps the ledger in column order, and the published  
 <p align="justify">test suite passes again.</p>
 
 
