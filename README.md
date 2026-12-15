@@ -29,6 +29,17 @@ came from, so anything that survives screening can still be explained.
 remotes::install_github("Huaichao2018/icarecandidate")
 ```
 
+## Low-throughput use in the browser
+
+For a modest number of indicators, nothing needs to be installed: the
+[icarecandidate web app](https://huaichao2018.github.io/icarecandidate/) runs
+the derivation engine in the browser. Start from the built-in `iris` example or
+upload your own CSV/TSV, combine the numeric columns two or three at a time,
+inspect the formula and explanation behind each candidate, and download the
+derived indicators. It is the same closed-form operator catalogue as the
+package: `tools/build_web.R` embeds the `R/` sources into `docs/index.html`,
+which is what the site serves.
+
 ## Quick start
 
 ```r
@@ -621,4 +632,8 @@ engine is new.
 ## License
 
 GPL-2
+
+## Maintainer
+
+Maintainer: Huaichao Luo (luohc@uestc.edu.cn)
 
